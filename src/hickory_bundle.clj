@@ -1397,7 +1397,8 @@
       :comment
       (str "<!--" (apply str (:content dom)) "-->"))))
 
-(ns hickory-bundle)
+(ns hickory-bundle
+  (:require [hickory.core]))
 (def as-hiccup hickory.core/as-hiccup)
 (def as-hickory hickory.core/as-hickory)
 (def parse hickory.core/parse)
