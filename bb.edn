@@ -1,18 +1,18 @@
-{:paths ["."]
+{:paths ["src"]
  :tasks
  {test:unit
   {:doc "Run unit tests"
-   :task (shell "bb -cp .:test -e \"(require '[skim.core-test :as t]) (t/run-unit-tests)\"")}
+   :task (shell "bb -cp src:test -e \"(require '[skim.core-test :as t]) (t/run-unit-tests)\"")}
 
   test:integration
   {:doc "Run integration tests against real URLs"
-   :task (shell "bb -cp .:test -e \"(require '[skim.integration-test :as t]) (t/run-integration-tests)\"")}
+   :task (shell "bb -cp src:test -e \"(require '[skim.integration-test :as t]) (t/run-integration-tests)\"")}
 
   test
   {:doc "Run all tests"
    :task (do
-           (shell "bb -cp .:test -e \"(require '[skim.core-test :as t]) (t/run-unit-tests)\"")
-           (shell "bb -cp .:test -e \"(require '[skim.integration-test :as t]) (t/run-integration-tests)\""))}
+           (shell "bb -cp src:test -e \"(require '[skim.core-test :as t]) (t/run-unit-tests)\"")
+           (shell "bb -cp src:test -e \"(require '[skim.integration-test :as t]) (t/run-integration-tests)\""))}
 
   lint
   {:doc "Lint with clj-kondo"
@@ -20,8 +20,8 @@
 
   fmt
   {:doc "Format with cljfmt"
-   :task (shell "nix run nixpkgs#cljfmt -- fix skim/ test/")}
+   :task (shell "nix run nixpkgs#cljfmt -- fix src/skim/ test/")}
 
   fmt:check
   {:doc "Check formatting with cljfmt"
-   :task (shell "nix run nixpkgs#cljfmt -- check skim/ test/")}}}
+   :task (shell "nix run nixpkgs#cljfmt -- check src/skim/ test/")}}}

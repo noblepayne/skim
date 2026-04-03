@@ -1,5 +1,5 @@
 (ns skim.integration-test
-  (:require [clojure.test :refer :all]
+  (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [hickory-bundle :as h]
             [skim.core :as r]
